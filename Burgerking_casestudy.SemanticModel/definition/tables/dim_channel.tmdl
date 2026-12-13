@@ -1,0 +1,34 @@
+table dim_channel
+	lineageTag: 2965dd89-482b-4516-824c-dca6927bdc5f
+
+	column channel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d60b5190-a39b-4ab0-b6e2-bea52e11c821
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 467622f5-11ba-4692-b1d1-b8fb974a4a64
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_channel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\BurgerKing\data\dim_channel.csv"),[Delimiter=",", Columns=2, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"channel_id", Int64.Type}, {"name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

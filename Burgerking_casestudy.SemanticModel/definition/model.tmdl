@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-SE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_channel","dim_date","dim_product","dim_store","fact_sales","budget_sales"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table dim_channel
+ref table dim_date
+ref table DateTableTemplate_9c4024ba-2067-4e0a-a24d-a629a2cc9149
+ref table LocalDateTable_d1db2ab3-411a-4526-891d-a9cfee2fea2e
+ref table dim_product
+ref table dim_store
+ref table LocalDateTable_88e6e662-a5a5-432c-a3ea-887463fe989c
+ref table fact_sales
+ref table budget_sales
+ref table LocalDateTable_3b6f6a96-7d54-4b66-8897-427641863196
+ref table _Metrics
+ref table LocalDateTable_bd16e0f5-5a06-4496-a6a7-92381127efce
+
+ref role Region_Oslo
+ref role Region_Bergen
+ref role Region_Stockholm
+
+ref cultureInfo en-US
+

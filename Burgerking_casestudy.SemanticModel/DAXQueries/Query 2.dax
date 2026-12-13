@@ -1,0 +1,6 @@
+EVALUATE
+ROW(
+    "Gross", [Gross Sales], "Discounts", [Discounts], "Refunds", [Refunds],
+    "Net", [Net Sales], "Units", [Units Sold], "Orders", [Orders],
+    "Avg Ticket", [Average Ticket]
+)

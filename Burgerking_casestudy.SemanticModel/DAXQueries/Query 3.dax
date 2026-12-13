@@ -1,0 +1,23 @@
+EVALUATE
+UNION(
+    ROW("Test", "Unique order_line_id",
+        "Failures", COUNTROWS(fact_sales) - DISTINCTCOUNT(fact_sales[order_line_id]) + 0),
+    ROW("Test", "Unique store_id",
+        "Failures", COUNTROWS(dim_store) - DISTINCTCOUNT(dim_store[store_id]) + 0),
+    ROW("Test", "Unique product_id",
+        "Failures", COUNTROWS(dim_product) - DISTINCTCOUNT(dim_product[product_id]) + 0),
+    ROW("Test", "Orphan store_id",
+        "Failures", COUNTROWS(FILTER(fact_sales, ISBLANK(RELATED(dim_store[store_id])))) + 0),
+    ROW("Test", "Orphan product_id",
+        "Failures", COUNTROWS(FILTER(fact_sales, ISBLANK(RELATED(dim_product[product_id])))) + 0),
+    ROW("Test", "Orphan channel_id",
+        "Failures", COUNTROWS(FILTER(fact_sales, ISBLANK(RELATED(dim_channel[channel_id])))) + 0),
+    ROW("Test", "Orphan date",
+        "Failures", COUNTROWS(FILTER(fact_sales, ISBLANK(RELATED(dim_date[date])))) + 0),
+    ROW("Test", "Net sales by store = total",
+        "Failures", INT(ABS(SUMX(VALUES(dim_store[store_id]), [Net Sales]) - [Net Sales]) > 0.01)),
+    ROW("Test", "Net sales by channel = total",
+        "Failures", INT(ABS(SUMX(VALUES(dim_channel[channel_id]), [Net Sales]) - [Net Sales]) > 0.01)),
+    ROW("Test", "Net sales by month = total",
+        "Failures", INT(ABS(SUMX(VALUES(dim_date[month_start]), [Net Sales]) - [Net Sales]) > 0.01))
+)

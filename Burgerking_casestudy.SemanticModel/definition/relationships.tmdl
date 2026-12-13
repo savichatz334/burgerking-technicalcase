@@ -1,0 +1,40 @@
+relationship 6fcce992-e2f4-4704-b32e-26bba82ddd7e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date
+	toColumn: LocalDateTable_d1db2ab3-411a-4526-891d-a9cfee2fea2e.Date
+
+relationship 2c5ca41d-c27e-41b9-b5ba-f806207c39cd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_store.open_date
+	toColumn: LocalDateTable_88e6e662-a5a5-432c-a3ea-887463fe989c.Date
+
+relationship AutoDetected_9048e7a3-6f59-4f24-ad90-6b162d8f2050
+	fromColumn: fact_sales.channel_id
+	toColumn: dim_channel.channel_id
+
+relationship AutoDetected_95a12c1f-6023-4491-b3c0-f02b9765e34d
+	fromColumn: fact_sales.product_id
+	toColumn: dim_product.product_id
+
+relationship AutoDetected_3e9f04cd-babf-466c-8144-b11265814df1
+	fromColumn: fact_sales.store_id
+	toColumn: dim_store.store_id
+
+relationship 52e576a3-75c9-42b7-8d96-3fddc61c1f7f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: budget_sales.month
+	toColumn: LocalDateTable_3b6f6a96-7d54-4b66-8897-427641863196.Date
+
+relationship AutoDetected_4c0c0343-3b9c-4bef-ba48-bdf4f3b82dbe
+	fromColumn: budget_sales.store_id
+	toColumn: dim_store.store_id
+
+relationship af73650d-0d5e-423d-85ad-c9e2d2a14159
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.month_start
+	toColumn: LocalDateTable_bd16e0f5-5a06-4496-a6a7-92381127efce.Date
+
+relationship 6297dec4-384b-483e-75c7-b3b734fab302
+	fromColumn: fact_sales.date
+	toColumn: dim_date.date
+

@@ -1,0 +1,124 @@
+table fact_sales
+	lineageTag: 1da07e8c-be1f-468d-941e-b81dfcd32842
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 05e943ed-c36d-4020-9ca0-2edb5a7b354a
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_line_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a93199e5-2aad-412d-8af4-c4f8844b9767
+		summarizeBy: sum
+		sourceColumn: order_line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 42a8b638-9371-4d86-af49-3c18c7e18693
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e840748f-cd8a-4e75-820d-3ea635ae6ab7
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fd21f13-3aa8-41f0-bdac-33c3422d33b6
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a3915e52-6762-4ce5-b6ec-24990cddc2ff
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 21dab8c6-2060-472a-aa9e-8a58d8f01bef
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_amount
+		dataType: double
+		lineageTag: d7267d3f-2230-49c1-8189-8a96735701a4
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: 8588e22f-f2be-4e2a-98e0-3e2f99a5913c
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax_amount
+		dataType: double
+		lineageTag: ee464851-f385-4f5c-8338-e6c30dc3f6f3
+		summarizeBy: sum
+		sourceColumn: tax_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refund_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 559d2992-9b88-4a11-b9f0-114cae525a47
+		summarizeBy: sum
+		sourceColumn: refund_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\BurgerKing\data\fact_sales.csv"),[Delimiter=",", Columns=11, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", Int64.Type}, {"order_line_id", Int64.Type}, {"date", type date}, {"store_id", Int64.Type}, {"product_id", Int64.Type}, {"channel_id", Int64.Type}, {"quantity", Int64.Type}, {"gross_amount", type text}, {"discount_amount", type text}, {"tax_amount", type text}, {"refund_flag", Int64.Type}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"gross_amount", type number}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"discount_amount", type number}}, "en-US"),
+				    #"Changed Type with Locale2" = Table.TransformColumnTypes(#"Changed Type with Locale1", {{"tax_amount", type number}}, "en-US")
+				in
+				    #"Changed Type with Locale2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

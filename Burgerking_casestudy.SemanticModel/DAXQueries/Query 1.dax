@@ -1,0 +1,62 @@
+DEFINE
+    -- Core
+    MEASURE '_Metrics'[Gross Sales] =
+        CALCULATE(SUM(fact_sales[gross_amount]), fact_sales[refund_flag] = 0)
+    MEASURE '_Metrics'[Discounts] =
+        CALCULATE(SUM(fact_sales[discount_amount]), fact_sales[refund_flag] = 0)
+    MEASURE '_Metrics'[Refunds] =
+        SUMX(FILTER(fact_sales, fact_sales[refund_flag] = 1),
+             fact_sales[gross_amount] - fact_sales[discount_amount])
+    MEASURE '_Metrics'[Net Sales] = [Gross Sales] - [Discounts] - [Refunds]
+    MEASURE '_Metrics'[Units Sold] =
+        CALCULATE(SUM(fact_sales[quantity]), fact_sales[refund_flag] = 0)
+    MEASURE '_Metrics'[Orders] =
+        CALCULATE(DISTINCTCOUNT(fact_sales[order_id]), fact_sales[refund_flag] = 0)
+    MEASURE '_Metrics'[Average Ticket] = DIVIDE([Net Sales], [Orders])
+
+    -- Time
+    MEASURE '_Metrics'[Net Sales MTD] = CALCULATE([Net Sales], DATESMTD(dim_date[date]))
+    MEASURE '_Metrics'[Net Sales QTD] = CALCULATE([Net Sales], DATESQTD(dim_date[date]))
+    MEASURE '_Metrics'[Net Sales YTD] = CALCULATE([Net Sales], DATESYTD(dim_date[date], "8/31"))
+    MEASURE '_Metrics'[Net Sales PY] = CALCULATE([Net Sales], SAMEPERIODLASTYEAR(dim_date[date]))
+    MEASURE '_Metrics'[Net Sales YoY %] = DIVIDE([Net Sales] - [Net Sales PY], [Net Sales PY])
+
+    -- Same-store
+    MEASURE '_Metrics'[Net Sales Same-Store] =
+        VAR _cutoff = EDATE(MIN(dim_date[date]), -13)
+        VAR _stores = CALCULATETABLE(VALUES(dim_store[store_id]), dim_store[open_date] <= _cutoff)
+        RETURN CALCULATE([Net Sales], _stores)
+    MEASURE '_Metrics'[Net Sales Same-Store PY] =
+        VAR _cutoff = EDATE(MIN(dim_date[date]), -13)
+        VAR _stores = CALCULATETABLE(VALUES(dim_store[store_id]), dim_store[open_date] <= _cutoff)
+        RETURN CALCULATE([Net Sales], SAMEPERIODLASTYEAR(dim_date[date]), _stores)
+    MEASURE '_Metrics'[Same-Store Sales Growth %] =
+        DIVIDE([Net Sales Same-Store] - [Net Sales Same-Store PY], [Net Sales Same-Store PY])
+    MEASURE '_Metrics'[Same-Store Count] =
+        VAR _cutoff = EDATE(MIN(dim_date[date]), -13)
+        RETURN CALCULATE(COUNTROWS(dim_store), KEEPFILTERS(dim_store[open_date] <= _cutoff))
+
+    -- Budget
+    MEASURE '_Metrics'[Budget Net Sales] =
+        VAR _visibleDays = COUNTROWS(dim_date)
+        VAR _daysInMonths =
+            CALCULATE(COUNTROWS(dim_date), REMOVEFILTERS(dim_date), VALUES(dim_date[month_start]))
+        VAR _sliced = ISCROSSFILTERED(dim_product) || ISCROSSFILTERED(dim_channel)
+        RETURN
+            IF(_visibleDays = _daysInMonths && NOT _sliced,
+               CALCULATE(SUM(budget_sales[budget_net_sales]),
+                         TREATAS(VALUES(dim_date[month_start]), budget_sales[month])))
+    MEASURE '_Metrics'[Net Sales Budgeted Stores] =
+        VAR _stores =
+            CALCULATETABLE(VALUES(budget_sales[store_id]),
+                           TREATAS(VALUES(dim_date[month_start]), budget_sales[month]))
+        RETURN CALCULATE([Net Sales], TREATAS(_stores, dim_store[store_id]))
+    MEASURE '_Metrics'[Budget Attainment %] =
+        IF(NOT ISBLANK([Budget Net Sales]),
+           DIVIDE([Net Sales Budgeted Stores], [Budget Net Sales]))
+    MEASURE '_Metrics'[Budget Variance] =
+        IF(NOT ISBLANK([Budget Net Sales]),
+           [Net Sales Budgeted Stores] - [Budget Net Sales])
+
+EVALUATE
+ROW("Net Sales", [Net Sales])

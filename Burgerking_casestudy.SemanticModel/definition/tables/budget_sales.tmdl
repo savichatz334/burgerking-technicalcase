@@ -1,0 +1,53 @@
+table budget_sales
+	lineageTag: 23fdc88e-9cbf-4418-ba9c-32a507578020
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 69a07aee-1b06-49ec-8f87-d3d7ce18bf81
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 52e576a3-75c9-42b7-8d96-3fddc61c1f7f
+			defaultHierarchy: LocalDateTable_3b6f6a96-7d54-4b66-8897-427641863196.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7992b28c-cb9f-4cc6-a836-f484861ab801
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget_net_sales
+		dataType: double
+		lineageTag: 621d4b53-0f2a-40ff-b11c-43a51d95c977
+		summarizeBy: sum
+		sourceColumn: budget_net_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition budget_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\BurgerKing\data\budget_sales.csv"),[Delimiter=",", Columns=3, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"store_id", Int64.Type}, {"budget_net_sales", type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"budget_net_sales", type number}}, "en-US")
+				in
+				    #"Changed Type with Locale"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

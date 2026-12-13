@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Burgerking_casestudy"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8a7f86d5-9c55-4155-9ab7-373f835f94d4"
+  }
+}

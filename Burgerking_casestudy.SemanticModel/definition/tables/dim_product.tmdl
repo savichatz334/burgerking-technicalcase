@@ -1,0 +1,57 @@
+table dim_product
+	lineageTag: 3ff90143-c353-4e80-b52d-fa6ca4c0bd7f
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a639cdda-0818-4d87-82fa-1dd923ce191e
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 14c09754-bf9e-4332-b0fc-981d93279e22
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 8069c258-0c8a-449f-8c84-1c16b7df8045
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: 21403362-3aee-49a8-b819-327b9d74dd67
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: 61929834-8792-4ea4-9a57-cd22b58b5dcc
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\BurgerKing\data\dim_product.csv"),[Delimiter=",", Columns=5, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_id", Int64.Type}, {"name", type text}, {"category", type text}, {"subcategory", type text}, {"is_active", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

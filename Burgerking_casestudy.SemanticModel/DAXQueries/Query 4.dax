@@ -1,0 +1,7 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_date[month_start],
+    "Net", [Net Sales], "YTD", [Net Sales YTD], "PY", [Net Sales PY],
+    "SSS %", [Same-Store Sales Growth %], "Budget %", [Budget Attainment %]
+)
+ORDER BY dim_date[month_start]

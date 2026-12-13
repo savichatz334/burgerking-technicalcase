@@ -1,0 +1,6 @@
+{
+  "admin": {"role": null, "scope": "All regions"},
+  "oslo_manager": {"role": "Region_Oslo", "scope": "Oslo region only"},
+  "bergen_manager": {"role": "Region_Bergen", "scope": "Bergen region only"},
+  "stockholm_manager": {"role": "Region_Stockholm", "scope": "Stockholm region only"}
+}
