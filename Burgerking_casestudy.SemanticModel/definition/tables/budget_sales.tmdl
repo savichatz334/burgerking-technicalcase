@@ -8,11 +8,6 @@ table budget_sales
 		summarizeBy: none
 		sourceColumn: month
 
-		variation Variation
-			isDefault
-			relationship: 52e576a3-75c9-42b7-8d96-3fddc61c1f7f
-			defaultHierarchy: LocalDateTable_3b6f6a96-7d54-4b66-8897-427641863196.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -40,7 +35,7 @@ table budget_sales
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\BurgerKing\data\budget_sales.csv"),[Delimiter=",", Columns=3, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(DataFolder & "budget_sales.csv"),[Delimiter=",", Columns=3, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"store_id", Int64.Type}, {"budget_net_sales", type text}}),
 				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"budget_net_sales", type number}}, "en-US")

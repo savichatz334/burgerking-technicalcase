@@ -64,4 +64,4 @@ With 200+ stores and several channels, the same question gets different answers 
 3. A set of questions with known answers, to check Claude after every change.
 4. Run the model tests automatically on each change, and version the metric definitions.
 5. A store lifecycle table (closures, refurbishments) and weekday-aligned comparison.
-6. Audit log of every question, query and user.
+6. A central, tamper-proof audit store for the hosted server, instead of a local log file.

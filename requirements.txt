@@ -1,0 +1,5 @@
+# Data generator
+numpy
+pandas
+# MCP server (Windows, 64-bit Python)
+pythonnet==3.0.5

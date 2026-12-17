@@ -5,19 +5,19 @@ table fact_sales
 		dataType: int64
 		formatString: 0
 		lineageTag: 05e943ed-c36d-4020-9ca0-2edb5a7b354a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: order_id
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column order_line_id
 		dataType: int64
 		formatString: 0
 		lineageTag: a93199e5-2aad-412d-8af4-c4f8844b9767
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: order_line_id
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column date
 		dataType: dateTime
@@ -100,16 +100,16 @@ table fact_sales
 		dataType: int64
 		formatString: 0
 		lineageTag: 559d2992-9b88-4a11-b9f0-114cae525a47
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: refund_flag
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition fact_sales = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\BurgerKing\data\fact_sales.csv"),[Delimiter=",", Columns=11, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"),[Delimiter=",", Columns=11, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", Int64.Type}, {"order_line_id", Int64.Type}, {"date", type date}, {"store_id", Int64.Type}, {"product_id", Int64.Type}, {"channel_id", Int64.Type}, {"quantity", Int64.Type}, {"gross_amount", type text}, {"discount_amount", type text}, {"tax_amount", type text}, {"refund_flag", Int64.Type}}),
 				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"gross_amount", type number}}, "en-US"),

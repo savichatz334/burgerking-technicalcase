@@ -1,17 +1,14 @@
 table dim_date
 	lineageTag: 3ba75c11-be98-4321-a9e5-76c2e2346432
+	dataCategory: Time
 
 	column date
 		dataType: dateTime
+		isKey
 		formatString: Long Date
 		lineageTag: 739df40d-98c8-41b0-8d22-27ee6e9cc19e
 		summarizeBy: none
 		sourceColumn: date
-
-		variation Variation
-			isDefault
-			relationship: 6fcce992-e2f4-4704-b32e-26bba82ddd7e
-			defaultHierarchy: LocalDateTable_d1db2ab3-411a-4526-891d-a9cfee2fea2e.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -21,56 +18,51 @@ table dim_date
 		dataType: int64
 		formatString: 0
 		lineageTag: 481bc4ee-d906-44d1-8844-a5bd7a80562b
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: week
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column month
 		dataType: int64
 		formatString: 0
 		lineageTag: f7d739e5-9b65-49d2-87ab-98fd2a6d65b3
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: month
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column quarter
 		dataType: int64
 		formatString: 0
 		lineageTag: 0184209b-8999-4b7e-89f4-fca879634f7f
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: quarter
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column fiscal_year
 		dataType: int64
 		formatString: 0
 		lineageTag: 9e397834-1229-41bf-9ce3-d4db206696ee
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: fiscal_year
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column is_holiday
 		dataType: int64
 		formatString: 0
 		lineageTag: 7498b0f0-2481-4e02-9812-178f9e12ff92
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: is_holiday
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column month_start = DATE(YEAR(dim_date[date]), MONTH(dim_date[date]), 1)
 		formatString: General Date
 		lineageTag: fa2aae4b-95df-4736-967b-9aea9237491e
 		summarizeBy: none
-
-		variation Variation
-			isDefault
-			relationship: af73650d-0d5e-423d-85ad-c9e2d2a14159
-			defaultHierarchy: LocalDateTable_bd16e0f5-5a06-4496-a6a7-92381127efce.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -78,7 +70,7 @@ table dim_date
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\BurgerKing\data\dim_date.csv"),[Delimiter=",", Columns=6, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"),[Delimiter=",", Columns=6, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"week", Int64.Type}, {"month", Int64.Type}, {"quarter", Int64.Type}, {"fiscal_year", Int64.Type}, {"is_holiday", Int64.Type}})
 				in

@@ -51,6 +51,8 @@ All are many-to-one with single-direction filtering.
 
 ## 5. Governed metrics
 
+Each measure also carries its definition as a description in the model. For the metrics Claude can query, that description is the same text as in `mcp_server/catalog.json`.
+
 | Metric | Definition |
 |---|---|
 | Gross Sales | Sum of gross_amount, non-refunded lines |
@@ -108,7 +110,9 @@ To show the tests catch errors, run `python generate_data.py --dirty` and refres
 
 ## 10. Setup
 
-1. `pip install numpy pandas`, then `python generate_data.py`.
+1. `pip install -r requirements.txt`, then `python generate_data.py --out C:\BurgerKing\data`.
 2. Open `Burgerking_casestudy.pbip` in Power BI Desktop.
-3. The queries read CSVs from an absolute folder path. In Power Query, point each source to your own `data` folder.
+3. All six tables read from the `DataFolder` parameter, default `C:\BurgerKing\data\`. To use another folder, change it in **Transform data > Edit parameters** (keep the trailing `\`).
 4. Click **Refresh**.
+
+Auto date/time is off; `dim_date` is marked as the date table.

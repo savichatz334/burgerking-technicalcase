@@ -41,11 +41,6 @@ table dim_store
 		summarizeBy: none
 		sourceColumn: open_date
 
-		variation Variation
-			isDefault
-			relationship: 2c5ca41d-c27e-41b9-b5ba-f806207c39cd
-			defaultHierarchy: LocalDateTable_88e6e662-a5a5-432c-a3ea-887463fe989c.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -54,16 +49,16 @@ table dim_store
 		dataType: int64
 		formatString: 0
 		lineageTag: 9f95667b-1c4f-4423-8c9f-7ce053225780
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: franchise_flag
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition dim_store = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\BurgerKing\data\dim_store.csv"),[Delimiter=",", Columns=6, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_store.csv"),[Delimiter=",", Columns=6, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"store_id", Int64.Type}, {"name", type text}, {"region", type text}, {"country", type text}, {"open_date", type date}, {"franchise_flag", Int64.Type}})
 				in

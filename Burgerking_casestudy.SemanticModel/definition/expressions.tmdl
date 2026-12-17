@@ -1,0 +1,5 @@
+expression DataFolder = "C:\BurgerKing\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8e4fe39d-1207-4006-a0b6-7c75da98c2c0
+
+	annotation PBI_ResultType = Text
+

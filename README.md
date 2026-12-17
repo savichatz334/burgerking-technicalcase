@@ -3,10 +3,11 @@
 | Folder / file | Contents |
 |---|---|
 | `generate_data.py` | Synthetic data generator |
-| `Burgerking_casestudy.pbip` | Power BI semantic model (TMDL), measures, region roles, test queries |
+| `Burgerking_casestudy.pbip` | Power BI project: semantic model (TMDL) with measures, region roles and test queries, and a one-page check report |
 | `mcp_server/` | MCP server exposing the model to Claude |
 | `tests/test_server.py` | End-to-end checks of the server |
-| `docs/` | Model document and design write-up |
+| `docs/` | Model document, design write-up, architecture diagram (SVG, PNG, PDF) |
+| `requirements.txt` | Python packages |
 
 ## Set up the data and model
 
@@ -14,9 +15,9 @@ See section 10 of [docs/model.md](docs/model.md).
 
 ## Run the Claude integration
 
-Needs Windows, 64-bit Python (tested with 3.8), and Power BI Desktop with `Burgerking_casestudy.pbip` **open**. Install the one package:
+Needs Windows, 64-bit Python (tested with 3.8), and Power BI Desktop with `Burgerking_casestudy.pbip` **open**. Install the packages:
 
-    py -3.8-64 -m pip install --user pythonnet==3.0.5
+    py -3.8-64 -m pip install --user -r requirements.txt
 
 Test:
 

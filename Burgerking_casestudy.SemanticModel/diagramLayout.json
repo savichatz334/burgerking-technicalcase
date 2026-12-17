@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 853.5999755859375,
+        "x": 0,
         "y": 0
       },
       "nodes": [
         {
           "location": {
-            "x": 0,
-            "y": 86
+            "x": 583,
+            "y": 680
           },
           "nodeIndex": "dim_channel",
           "nodeLineageTag": "2965dd89-482b-4516-824c-dca6927bdc5f",
@@ -23,8 +23,8 @@
         },
         {
           "location": {
-            "x": 284,
-            "y": 38
+            "x": 583,
+            "y": 0
           },
           "nodeIndex": "dim_date",
           "nodeLineageTag": "3ba75c11-be98-4321-a9e5-76c2e2346432",
@@ -36,8 +36,8 @@
         },
         {
           "location": {
-            "x": 568,
-            "y": 50
+            "x": 920,
+            "y": 350
           },
           "nodeIndex": "dim_product",
           "nodeLineageTag": "3ff90143-c353-4e80-b52d-fa6ca4c0bd7f",
@@ -49,8 +49,8 @@
         },
         {
           "location": {
-            "x": 852,
-            "y": 38
+            "x": 246,
+            "y": 338
           },
           "nodeIndex": "dim_store",
           "nodeLineageTag": "0e5f3673-3654-4b3e-b54c-de89f39e660f",
@@ -62,8 +62,8 @@
         },
         {
           "location": {
-            "x": 1136,
-            "y": 0
+            "x": 583,
+            "y": 300
           },
           "nodeIndex": "fact_sales",
           "nodeLineageTag": "1da07e8c-be1f-468d-941e-b81dfcd32842",
@@ -75,8 +75,8 @@
         },
         {
           "location": {
-            "x": 1420,
-            "y": 74
+            "x": 246,
+            "y": 640
           },
           "nodeIndex": "budget_sales",
           "nodeLineageTag": "23fdc88e-9cbf-4418-ba9c-32a507578020",
@@ -88,8 +88,8 @@
         },
         {
           "location": {
-            "x": 1704,
-            "y": 50
+            "x": 960,
+            "y": 0
           },
           "nodeIndex": "_Metrics",
           "size": {
