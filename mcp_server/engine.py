@@ -134,12 +134,14 @@ class Engine:
 
     def list_metrics(self):
         return {"catalog_version": CATALOG["version"], "periods": CATALOG["periods"], "limits": LIMITS,
-                "metrics": {k: {"definition": v["definition"], "supports_prior_year": bool(v.get("compare"))}
+                "currency": CATALOG["currency"],
+                "metrics": {k: {"definition": v["definition"], "unit": v["unit"],
+                                "supports_prior_year": bool(v.get("compare"))}
                             for k, v in CATALOG["metrics"].items()}}
 
     def explain_metric(self, metric):
         m = self._metric(metric)
-        return {"metric": metric, "model_measure": m["measure"], "definition": m["definition"],
+        return {"metric": metric, "model_measure": m["measure"], "definition": m["definition"], "unit": m["unit"],
                 "budget_grain_only": bool(m.get("budget")), "catalog_version": CATALOG["version"]}
 
     def list_dimensions(self, dimension=None):
@@ -262,6 +264,7 @@ class Engine:
             "status": "ok" if rows else "no_data",
             "metric": metric,
             "definition": m["definition"],
+            "unit": m["unit"],
             "period": {"requested": period, "start": str(start), "end": str(end), "data_as_of": str(as_of)},
             "filters": applied,
             "group_by": group_by,

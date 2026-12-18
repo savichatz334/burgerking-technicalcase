@@ -5,6 +5,7 @@ Usage:  python generate_data.py [--out data] [--stores 200] [--seed 42] [--dirty
 Writes CSVs matching the case schema:
   fact_sales, dim_store, dim_product, dim_channel, dim_date, budget_sales
 --dirty injects a few orphan keys and duplicate lines so your tests have something to catch.
+All amounts are in EUR, for every country.
 """
 import argparse
 from pathlib import Path

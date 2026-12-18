@@ -44,6 +44,7 @@ All are many-to-one with single-direction filtering.
 ## 4. Business rules
 
 - **Tax** is excluded from all sales measures. `gross_amount` does not include tax.
+- **Currency**: every amount is in EUR, for all four countries (amount columns and measures are formatted in €, and each amount measure's description says so). The MCP server returns `"unit": "EUR"` with amounts, `count` with units and orders, and `fraction` with percentages.
 - **Refunds** are flagged lines (`refund_flag = 1`) with positive amounts, dated on the sale date. Gross sales, discounts, units and orders ignore flagged lines. Net sales also subtracts the refunded value.
 - **Fiscal year** starts 1 September and is named by the year it ends in.
 - **Quarter** (QTD) is the calendar quarter, not the fiscal quarter.

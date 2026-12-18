@@ -21,15 +21,15 @@ table budget_sales
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Amount in EUR.
 	column budget_net_sales
 		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
 		lineageTag: 621d4b53-0f2a-40ff-b11c-43a51d95c977
 		summarizeBy: sum
 		sourceColumn: budget_net_sales
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition budget_sales = m
 		mode: import

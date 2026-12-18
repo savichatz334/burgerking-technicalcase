@@ -1,17 +1,18 @@
 {
   "version": "1.0",
+  "currency": "EUR",
   "metrics": {
-    "net_sales": {"measure": "Net Sales", "definition": "Gross sales minus discounts and refunds, tax excluded.", "compare": true},
-    "gross_sales": {"measure": "Gross Sales", "definition": "Sum of gross_amount on non-refunded lines, tax excluded."},
-    "discounts": {"measure": "Discounts", "definition": "Sum of discounts on non-refunded lines."},
-    "refunds": {"measure": "Refunds", "definition": "Gross minus discount on refunded lines."},
-    "units_sold": {"measure": "Units Sold", "definition": "Quantity on non-refunded lines."},
-    "orders": {"measure": "Orders", "definition": "Distinct orders with at least one non-refunded line."},
-    "average_ticket": {"measure": "Average Ticket", "definition": "Net sales divided by orders."},
-    "same_store_sales_growth": {"measure": "Same-Store Sales Growth %", "definition": "Net sales growth vs. the same calendar dates one year earlier, only for stores opened at least 13 months before the period start. Returned as a fraction (0.05 = 5%).", "extra": ["Net Sales Same-Store", "Net Sales Same-Store PY", "Same-Store Count"]},
-    "budget_attainment": {"measure": "Budget Attainment %", "definition": "Net sales of budgeted stores divided by their budget. Whole months only. Returned as a fraction (0.99 = 99%).", "budget": true, "extra": ["Net Sales Budgeted Stores", "Budget Net Sales"]},
-    "budget_net_sales": {"measure": "Budget Net Sales", "definition": "Monthly store budget of net sales. Whole months only.", "budget": true},
-    "budget_variance": {"measure": "Budget Variance", "definition": "Net sales of budgeted stores minus budget. Whole months only.", "budget": true}
+    "net_sales": {"measure": "Net Sales", "definition": "Gross sales minus discounts and refunds, tax excluded. In EUR.", "compare": true, "unit": "EUR"},
+    "gross_sales": {"measure": "Gross Sales", "definition": "Sum of gross_amount on non-refunded lines, tax excluded. In EUR.", "unit": "EUR"},
+    "discounts": {"measure": "Discounts", "definition": "Sum of discounts on non-refunded lines. In EUR.", "unit": "EUR"},
+    "refunds": {"measure": "Refunds", "definition": "Gross minus discount on refunded lines. In EUR.", "unit": "EUR"},
+    "units_sold": {"measure": "Units Sold", "definition": "Quantity on non-refunded lines.", "unit": "count"},
+    "orders": {"measure": "Orders", "definition": "Distinct orders with at least one non-refunded line.", "unit": "count"},
+    "average_ticket": {"measure": "Average Ticket", "definition": "Net sales divided by orders. In EUR.", "unit": "EUR"},
+    "same_store_sales_growth": {"measure": "Same-Store Sales Growth %", "definition": "Net sales growth vs. the same calendar dates one year earlier, only for stores opened at least 13 months before the period start. Returned as a fraction (0.05 = 5%).", "extra": ["Net Sales Same-Store", "Net Sales Same-Store PY", "Same-Store Count"], "unit": "fraction"},
+    "budget_attainment": {"measure": "Budget Attainment %", "definition": "Net sales of budgeted stores divided by their budget. Whole months only. Returned as a fraction (0.99 = 99%).", "budget": true, "extra": ["Net Sales Budgeted Stores", "Budget Net Sales"], "unit": "fraction"},
+    "budget_net_sales": {"measure": "Budget Net Sales", "definition": "Monthly store budget of net sales. Whole months only. In EUR.", "budget": true, "unit": "EUR"},
+    "budget_variance": {"measure": "Budget Variance", "definition": "Net sales of budgeted stores minus budget. Whole months only. In EUR.", "budget": true, "unit": "EUR"}
   },
   "dimensions": {
     "region": {"table": "dim_store", "column": "region"},

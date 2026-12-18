@@ -66,35 +66,35 @@ table fact_sales
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Amount in EUR.
 	column gross_amount
 		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
 		lineageTag: d7267d3f-2230-49c1-8189-8a96735701a4
 		summarizeBy: sum
 		sourceColumn: gross_amount
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
+	/// Amount in EUR.
 	column discount_amount
 		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
 		lineageTag: 8588e22f-f2be-4e2a-98e0-3e2f99a5913c
 		summarizeBy: sum
 		sourceColumn: discount_amount
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
+	/// Amount in EUR.
 	column tax_amount
 		dataType: double
+		formatString: \€#,0.00;-\€#,0.00;\€#,0.00
 		lineageTag: ee464851-f385-4f5c-8338-e6c30dc3f6f3
 		summarizeBy: sum
 		sourceColumn: tax_amount
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column refund_flag
 		dataType: int64

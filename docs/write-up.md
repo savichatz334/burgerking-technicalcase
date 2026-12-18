@@ -56,6 +56,7 @@ With 200+ stores and several channels, the same question gets different answers 
 - No store closure or refurbishment dates, so the same-store rule cannot exclude them.
 - Data starts January 2024, so the first fiscal year is partial and has no prior year.
 - Refunds are dated on the original sale, not the day of the refund.
+- All amounts are in EUR for every country. Real stores would trade in NOK, SEK, DKK and EUR, and would need converting at an agreed rate before amounts are added across countries.
 
 ## With more time
 

@@ -48,6 +48,16 @@ check("regional total matches admin's Oslo figure", abs(value(q(oslo, metric="ne
 r = q(oslo, metric="net_sales", period="ytd", filters={"region": ["Bergen"]})
 check("regional manager cannot ask for another region", r["status"] == "not_accessible", r.get("message", ""))
 
+# currency: amounts are EUR, counts and ratios are not, and the catalog's definitions are the model's own text
+from engine import CATALOG  # noqa: E402
+r = q(admin, metric="net_sales", period="last_month")
+check("amounts are labelled EUR", r.get("unit") == "EUR" and admin.call("list_metrics", {})["currency"] == "EUR")
+check("counts are not labelled EUR", q(admin, metric="units_sold", period="last_month").get("unit") == "count")
+model_text = {row["n"]: row["d"] for row in backend.run(
+    'EVALUATE SELECTCOLUMNS(INFO.MEASURES(), "n", [Name], "d", [Description])', None)}
+mismatch = [k for k, m in CATALOG["metrics"].items() if model_text.get(m["measure"]) != m["definition"]]
+check("catalog definitions equal the model's descriptions", not mismatch, ", ".join(mismatch))
+
 # every region has a manager, and each manager sees exactly their own region, with the admin's figure
 admin_by_region = {x["region"]: x["value"] for x in by_region["rows"]}
 managers = {u["role"][len("Region_"):]: name for name, u in USERS.items() if (u["role"] or "").startswith("Region_")}
