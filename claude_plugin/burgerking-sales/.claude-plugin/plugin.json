@@ -1,0 +1,44 @@
+{
+  "name": "burgerking-sales",
+  "version": "1.0.0",
+  "description": "Governed sales metrics from the local Power BI semantic model. Pick which user to connect as; that user's row-level security role is applied by the model.",
+  "userConfig": {
+    "sales_user": {
+      "type": "string",
+      "title": "Connect as",
+      "description": "Whose access to use. admin sees everything; a region manager sees one region; a country manager sees all regions in one country.",
+      "options": [
+        "admin",
+        "denmark_country_manager",
+        "finland_country_manager",
+        "norway_country_manager",
+        "sweden_country_manager",
+        "aarhus_manager",
+        "bergen_manager",
+        "copenhagen_manager",
+        "gothenburg_manager",
+        "helsinki_manager",
+        "malmo_manager",
+        "oslo_manager",
+        "stavanger_manager",
+        "stockholm_manager",
+        "tampere_manager",
+        "trondheim_manager",
+        "uppsala_manager"
+      ],
+      "default": "admin"
+    },
+    "server_script": {
+      "type": "string",
+      "title": "Path to server.py",
+      "description": "Full path of mcp_server\\server.py in your copy of the repository.",
+      "required": true
+    },
+    "python": {
+      "type": "string",
+      "title": "Python",
+      "description": "Full path of the 64-bit Python that has pythonnet installed.",
+      "required": true
+    }
+  }
+}

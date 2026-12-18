@@ -1,0 +1,13 @@
+{
+  "name": "burgerking-case",
+  "owner": {
+    "name": "BurgerKing case study"
+  },
+  "plugins": [
+    {
+      "name": "burgerking-sales",
+      "source": "./claude_plugin/burgerking-sales",
+      "description": "Governed sales metrics from the Power BI semantic model, as a chosen user (admin, region or country manager)."
+    }
+  ]
+}

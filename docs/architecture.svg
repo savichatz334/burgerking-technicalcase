@@ -48,8 +48,8 @@
     <text x="320" y="340">Same-store growth</text>
     <text x="320" y="360">Budget attainment (whole months)</text>
     <text x="320" y="408" font-weight="600" font-size="14">Row-level security</text>
-    <text x="320" y="430">Roles by region: Oslo, Bergen,</text>
-    <text x="320" y="450">Stockholm</text>
+    <text x="320" y="430">Roles per region (12) and</text>
+    <text x="320" y="450">per country (4)</text>
     <text x="320" y="498" font-weight="600" font-size="14">Tests (DAX query)</text>
     <text x="320" y="520">Uniqueness, referential integrity,</text>
     <text x="320" y="540">reconciliation</text>

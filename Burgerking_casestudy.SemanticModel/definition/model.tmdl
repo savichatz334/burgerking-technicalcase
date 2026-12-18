@@ -24,6 +24,19 @@ ref table _Metrics
 ref role Region_Oslo
 ref role Region_Bergen
 ref role Region_Stockholm
+ref role Region_Aarhus
+ref role Region_Copenhagen
+ref role Region_Helsinki
+ref role Region_Tampere
+ref role Region_Stavanger
+ref role Region_Trondheim
+ref role Region_Gothenburg
+ref role Region_Malmo
+ref role Region_Uppsala
+ref role Country_Denmark
+ref role Country_Finland
+ref role Country_Norway
+ref role Country_Sweden
 
 ref cultureInfo en-US
 

@@ -90,13 +90,31 @@ Attainment counts only sales of stores that have a budget (about 5% of stores ha
 
 ## 8. Row-level security
 
-| Role | Filter on dim_store |
-|---|---|
-| Region_Oslo | `[region] = "Oslo"` |
-| Region_Bergen | `[region] = "Bergen"` |
-| Region_Stockholm | `[region] = "Stockholm"` |
+| Role | Filter on dim_store | Country | MCP user (`SALES_USER`) |
+|---|---|---|---|
+| Region_Aarhus | `[region] = "Aarhus"` | Denmark | `aarhus_manager` |
+| Region_Copenhagen | `[region] = "Copenhagen"` | Denmark | `copenhagen_manager` |
+| Region_Helsinki | `[region] = "Helsinki"` | Finland | `helsinki_manager` |
+| Region_Tampere | `[region] = "Tampere"` | Finland | `tampere_manager` |
+| Region_Bergen | `[region] = "Bergen"` | Norway | `bergen_manager` |
+| Region_Oslo | `[region] = "Oslo"` | Norway | `oslo_manager` |
+| Region_Stavanger | `[region] = "Stavanger"` | Norway | `stavanger_manager` |
+| Region_Trondheim | `[region] = "Trondheim"` | Norway | `trondheim_manager` |
+| Region_Gothenburg | `[region] = "Gothenburg"` | Sweden | `gothenburg_manager` |
+| Region_Malmo | `[region] = "Malmo"` | Sweden | `malmo_manager` |
+| Region_Stockholm | `[region] = "Stockholm"` | Sweden | `stockholm_manager` |
+| Region_Uppsala | `[region] = "Uppsala"` | Sweden | `uppsala_manager` |
 
-The filter flows from `dim_store` to both sales and budget. There is no admin role: an unrestricted user is one the calling service runs without a role (for example a workspace admin). The other nine regions have no role yet.
+Country managers see every region in their country:
+
+| Role | Filter on dim_store | MCP user (`SALES_USER`) |
+|---|---|---|
+| Country_Denmark | `[country] = "Denmark"` | `denmark_country_manager` |
+| Country_Finland | `[country] = "Finland"` | `finland_country_manager` |
+| Country_Norway | `[country] = "Norway"` | `norway_country_manager` |
+| Country_Sweden | `[country] = "Sweden"` | `sweden_country_manager` |
+
+The filter flows from `dim_store` to both sales and budget. There is no admin role: an unrestricted user is one the calling service runs without a role (for example a workspace admin); its MCP user is `admin`. Every region and every country has one role and one manager user. The MCP server applies exactly one role per user; in Power BI itself a person in two roles would see the union of both.
 
 ## 9. Tests
 

@@ -1,0 +1,7 @@
+role Region_Trondheim
+	modelPermission: read
+
+	tablePermission dim_store = [region] = "Trondheim"
+
+	annotation PBI_Id = f80e76fe84884cdf9ac4722e42d6baed
+

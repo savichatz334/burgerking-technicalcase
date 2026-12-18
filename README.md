@@ -3,8 +3,9 @@
 | Folder / file | Contents |
 |---|---|
 | `generate_data.py` | Synthetic data generator |
-| `Burgerking_casestudy.pbip` | Power BI project: semantic model (TMDL) with measures, region roles and test queries, and a one-page check report |
+| `Burgerking_casestudy.pbip` | Power BI project: semantic model (TMDL) with measures, region and country roles, and test queries, and a one-page check report |
 | `mcp_server/` | MCP server exposing the model to Claude |
+| `claude_plugin/`, `.claude-plugin/` | Claude Code plugin: the sales server as one connector with a picker for which user to connect as |
 | `tests/test_server.py` | End-to-end checks of the server |
 | `docs/` | Model document, design write-up, architecture diagram (SVG, PNG, PDF) |
 | `requirements.txt` | Python packages |
@@ -40,7 +41,18 @@ Connect from Claude Desktop (**Settings > Developer > Edit Config**), then resta
       }
     }
 
-Enable only one of the two in a conversation, so it is clear whose access is used.
+Add one entry per region manager the same way, for example `"sales-bergen"` with `"SALES_USER": "bergen_manager"`. Every region has a manager user in `mcp_server/users.json` (`aarhus_manager`, `bergen_manager`, ... `uppsala_manager`), each mapped to its region role in the model. Each country also has a manager (`denmark_country_manager`, `finland_country_manager`, `norway_country_manager`, `sweden_country_manager`) who sees all of that country's regions (see section 8 of [docs/model.md](docs/model.md)).
+
+Enable only one entry in a conversation, so it is clear whose access is used.
+
+### Claude Code plugin with a user picker
+
+The repository is also a Claude Code plugin marketplace. The `burgerking-sales` plugin runs the same server as one connector and asks which user to connect as, offering every user in `users.json` (admin, the 12 region managers and the 4 country managers):
+
+    claude plugin marketplace add C:\path\to\BurgerKing
+    claude plugin install burgerking-sales@burgerking-case
+
+Then in Claude Code run `/plugin configure burgerking-sales@burgerking-case` and set **Connect as**, **Path to server.py** and **Python** (the 64-bit Python with pythonnet). To switch region, change **Connect as** and restart the session. The plugin files are in `claude_plugin/burgerking-sales` and `.claude-plugin/marketplace.json`.
 
 ## Demo questions
 

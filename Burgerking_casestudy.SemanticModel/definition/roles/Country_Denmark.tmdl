@@ -1,0 +1,7 @@
+role Country_Denmark
+	modelPermission: read
+
+	tablePermission dim_store = [country] = "Denmark"
+
+	annotation PBI_Id = 8761ec3eb1cf46a9b7f71b0c27038dd9
+

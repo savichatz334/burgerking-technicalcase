@@ -9,7 +9,7 @@ With 200+ stores and several channels, the same question gets different answers 
 | Area | State |
 |---|---|
 | Synthetic data, star schema, measures, tests | Built |
-| Region roles (Oslo, Bergen, Stockholm) | Defined |
+| Region roles and manager users (all 12 regions) and country roles (all 4 countries) | Defined |
 | Claude integration (Part 2): MCP server on the local model, automated checks pass | Built |
 | Server connected to Claude, demo questions answered | Done |
 | Publishing to Fabric | Not yet done |

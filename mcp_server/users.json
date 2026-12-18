@@ -1,6 +1,19 @@
 {
   "admin": {"role": null, "scope": "All regions"},
-  "oslo_manager": {"role": "Region_Oslo", "scope": "Oslo region only"},
+  "denmark_country_manager": {"role": "Country_Denmark", "scope": "Denmark only (all its regions)"},
+  "finland_country_manager": {"role": "Country_Finland", "scope": "Finland only (all its regions)"},
+  "norway_country_manager": {"role": "Country_Norway", "scope": "Norway only (all its regions)"},
+  "sweden_country_manager": {"role": "Country_Sweden", "scope": "Sweden only (all its regions)"},
+  "aarhus_manager": {"role": "Region_Aarhus", "scope": "Aarhus region only"},
   "bergen_manager": {"role": "Region_Bergen", "scope": "Bergen region only"},
-  "stockholm_manager": {"role": "Region_Stockholm", "scope": "Stockholm region only"}
+  "copenhagen_manager": {"role": "Region_Copenhagen", "scope": "Copenhagen region only"},
+  "gothenburg_manager": {"role": "Region_Gothenburg", "scope": "Gothenburg region only"},
+  "helsinki_manager": {"role": "Region_Helsinki", "scope": "Helsinki region only"},
+  "malmo_manager": {"role": "Region_Malmo", "scope": "Malmo region only"},
+  "oslo_manager": {"role": "Region_Oslo", "scope": "Oslo region only"},
+  "stavanger_manager": {"role": "Region_Stavanger", "scope": "Stavanger region only"},
+  "stockholm_manager": {"role": "Region_Stockholm", "scope": "Stockholm region only"},
+  "tampere_manager": {"role": "Region_Tampere", "scope": "Tampere region only"},
+  "trondheim_manager": {"role": "Region_Trondheim", "scope": "Trondheim region only"},
+  "uppsala_manager": {"role": "Region_Uppsala", "scope": "Uppsala region only"}
 }

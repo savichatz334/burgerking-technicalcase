@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "mcp_server"))
-from engine import Engine, PowerBI  # noqa: E402
+from engine import USERS, Engine, PowerBI  # noqa: E402
 
 backend = PowerBI()
 admin, oslo = Engine("admin", backend), Engine("oslo_manager", backend)
@@ -47,6 +47,43 @@ check("regional total matches admin's Oslo figure", abs(value(q(oslo, metric="ne
                                                         - official_oslo) < 0.01)
 r = q(oslo, metric="net_sales", period="ytd", filters={"region": ["Bergen"]})
 check("regional manager cannot ask for another region", r["status"] == "not_accessible", r.get("message", ""))
+
+# every region has a manager, and each manager sees exactly their own region, with the admin's figure
+admin_by_region = {x["region"]: x["value"] for x in by_region["rows"]}
+managers = {u["role"][len("Region_"):]: name for name, u in USERS.items() if (u["role"] or "").startswith("Region_")}
+check("every region has a manager", sorted(managers) == sorted(admin_by_region),
+      "missing: {}".format(sorted(set(admin_by_region) - set(managers))))
+for region, user in sorted(managers.items()):
+    r = q(Engine(user, backend), metric="net_sales", period="ytd", group_by=["region"])
+    rows = r.get("rows", [])
+    check("{} sees only {}".format(user, region),
+          [x["region"] for x in rows] == [region] and region in admin_by_region
+          and abs(rows[0]["value"] - admin_by_region[region]) < 0.01, r.get("message", ""))
+
+# every country has a manager who sees all of that country's regions and nothing else
+admin_by_country = {x["country"]: x["value"] for x in
+                    q(admin, metric="net_sales", period="ytd", group_by=["country"])["rows"]}
+admin_regions_by_country = {}
+for x in q(admin, metric="net_sales", period="ytd", group_by=["country", "region"])["rows"]:
+    admin_regions_by_country.setdefault(x["country"], {})[x["region"]] = x["value"]
+country_managers = {u["role"][len("Country_"):]: name for name, u in USERS.items()
+                    if (u["role"] or "").startswith("Country_")}
+check("every country has a manager", sorted(country_managers) == sorted(admin_by_country),
+      "missing: {}".format(sorted(set(admin_by_country) - set(country_managers))))
+for country, user in sorted(country_managers.items()):
+    eng = Engine(user, backend)
+    rows = q(eng, metric="net_sales", period="ytd", group_by=["region"]).get("rows", [])
+    expected = admin_regions_by_country.get(country, {})
+    got = {x["region"]: x["value"] for x in rows}
+    check("{} sees exactly {}'s regions".format(user, country),
+          sorted(got) == sorted(expected) and all(abs(got[k] - expected[k]) < 0.01 for k in expected),
+          "{} regions".format(len(got)))
+    total = q(eng, metric="net_sales", period="ytd").get("rows", [{}])[0].get("value")
+    check("{} total matches admin's {}".format(user, country),
+          total is not None and abs(total - admin_by_country[country]) < 0.01)
+    other = next(r for c, regs in sorted(admin_regions_by_country.items()) if c != country for r in regs)
+    r = q(eng, metric="net_sales", period="ytd", filters={"region": [other]})
+    check("{} refused for {}".format(user, other), r["status"] == "not_accessible", r.get("message", ""))
 
 for metric in ("same_store_sales_growth", "budget_attainment", "average_ticket", "units_sold"):
     r = q(admin, metric=metric, period="last_month")

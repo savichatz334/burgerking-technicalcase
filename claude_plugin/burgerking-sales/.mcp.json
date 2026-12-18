@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "burgerking-sales": {
+      "command": "${user_config.python}",
+      "args": [
+        "${user_config.server_script}"
+      ],
+      "env": {
+        "SALES_USER": "${user_config.sales_user}"
+      }
+    }
+  }
+}

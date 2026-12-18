@@ -1,0 +1,7 @@
+role Region_Helsinki
+	modelPermission: read
+
+	tablePermission dim_store = [region] = "Helsinki"
+
+	annotation PBI_Id = 24b93a1115004a128f67ead0c209101f
+

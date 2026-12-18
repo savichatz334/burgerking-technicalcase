@@ -1,0 +1,7 @@
+role Region_Uppsala
+	modelPermission: read
+
+	tablePermission dim_store = [region] = "Uppsala"
+
+	annotation PBI_Id = 9f25d08e202f4a378544a4dbb49a58ea
+

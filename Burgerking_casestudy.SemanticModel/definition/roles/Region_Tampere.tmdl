@@ -1,0 +1,7 @@
+role Region_Tampere
+	modelPermission: read
+
+	tablePermission dim_store = [region] = "Tampere"
+
+	annotation PBI_Id = 8db5fe32f0c041a790002ef9c38aba46
+

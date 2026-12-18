@@ -1,0 +1,7 @@
+role Region_Stavanger
+	modelPermission: read
+
+	tablePermission dim_store = [region] = "Stavanger"
+
+	annotation PBI_Id = a17b28e919964560b3ecf094f6cc0996
+
