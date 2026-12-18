@@ -28,7 +28,7 @@ With 200+ stores and several channels, the same question gets different answers 
 
 **Budget stays at its own grain.** Attainment is shown only for whole months at store level or above. Otherwise it is blank. A blank is better than an allocated number nobody can defend. Stores without a budget are left out of the numerator.
 
-**Tests.** Uniqueness, referential integrity and reconciliation run as one DAX query. They were checked against deliberately bad data: 5 duplicate lines and 5 unknown stores were both detected.
+**Tests.** Uniqueness, referential integrity and reconciliation run as one DAX query. They were checked against deliberately bad data: 5 duplicate lines and 5 unknown stores were both detected. A second suite recomputes every metric, period and split from the CSV files in plain Python and compares it with the server's answers (198 checks). It found two bugs, both fixed: a February comparison stated 28 Feb as the prior-year end while the model used 29 Feb, and a comparison reaching back before the data started showed growth against a partial year (+194% instead of a refusal).
 
 ## Claude integration
 
@@ -54,7 +54,7 @@ With 200+ stores and several channels, the same question gets different answers 
 
 - Data is synthetic. Budgets were generated from actual sales, so attainment close to 100% says nothing about performance.
 - No store closure or refurbishment dates, so the same-store rule cannot exclude them.
-- Data starts January 2024, so the first fiscal year is partial and has no prior year.
+- Data starts January 2024, so the first fiscal year is partial and has no prior year; comparisons reaching before January 2024 are refused.
 - Refunds are dated on the original sale, not the day of the refund.
 - All amounts are in EUR for every country. Real stores would trade in NOK, SEK, DKK and EUR, and would need converting at an agreed rate before amounts are added across countries.
 

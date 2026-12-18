@@ -64,7 +64,7 @@ Each measure also carries its definition as a description in the model. For the 
 | Orders | Distinct order_id, non-refunded lines |
 | Average Ticket | Net Sales divided by Orders |
 | Net Sales MTD / QTD / YTD | Net Sales to date in the month, calendar quarter, fiscal year |
-| Net Sales PY | Net Sales for the same calendar dates one year earlier |
+| Net Sales PY | Net Sales for the same calendar dates one year earlier; a period ending on a month's last day compares with the whole month (1-28 Feb 2025 with 1-29 Feb 2024) |
 | Net Sales YoY % | (Net Sales - PY) / PY, all stores |
 | Net Sales Same-Store (and PY) | Net Sales (and prior year) for qualifying stores only |
 | Same-Store Sales Growth % | (Same-Store - Same-Store PY) / Same-Store PY |
@@ -78,7 +78,7 @@ Each measure also carries its definition as a description in the model. For the 
 
 A store is **same-store for a period** if its `open_date` is at least **13 months before the first day of that period**. It has then traded through the whole prior-year comparison window. The same set of stores is used for the current and the prior-year figure, and it is re-evaluated for every period.
 
-Limits: the data has no closure or refurbishment dates, so those are not excluded. Dates are compared by calendar date, not weekday.
+Limits: the data has no closure or refurbishment dates, so those are not excluded. Dates are compared by calendar date, not weekday. A prior-year comparison or same-store growth whose prior-year dates start before the data does is refused, not shown against a partial year.
 
 ## 7. Budget grain
 
@@ -87,7 +87,7 @@ The budget is per month and store; sales are per order line. Budget measures ret
 - the selected dates do not cover whole months, or
 - the view is filtered or split by product or channel.
 
-Attainment counts only sales of stores that have a budget (about 5% of stores have none). No budget is allocated down to days, products or channels.
+Attainment counts only sales of stores that have a budget (about 5% of stores have none). Over several months, a store counts as budgeted if it has a budget in any of them; in this data every budgeted store has a budget for every month it trades. No budget is allocated down to days, products or channels.
 
 ## 8. Row-level security
 
@@ -126,6 +126,11 @@ Run `DAXQueries/Query 3.dax` (inside the `.SemanticModel` folder) in DAX query v
 - Reconciliation: Net Sales summed by store, channel and month equals the total
 
 To show the tests catch errors, run `python generate_data.py --dirty` and refresh. It plants 5 duplicate order lines and 5 unknown store keys, and the two matching tests then report 5 each.
+
+Two Python suites test the MCP server against the open model:
+
+- `tests/test_server.py` (59 checks): each region and country manager sees only their own data, partial totals are labelled, amounts carry EUR, catalog definitions equal the model's descriptions, refusals, limits, and the server over the MCP protocol.
+- `tests/test_metrics.py` (198 checks): recomputes every metric from the CSV files in plain Python, from the rules above, sharing no code with the DAX. It covers all 11 metrics for last week, last month, MTD, QTD, YTD, a mid-month range, a fiscal year and a leap-year February; splits by region, country, channel, category, month and store; the Oslo and Sweden managers; prior-year values and the comparison dates stated; the period dates for awkward "as of" days (month end, mid-month, fiscal-year boundaries, a Sunday); and the model's own MTD / QTD / YTD measures.
 
 ## 10. Setup
 

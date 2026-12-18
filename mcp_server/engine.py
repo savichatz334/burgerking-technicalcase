@@ -108,6 +108,15 @@ def year_earlier(d):
         return d.replace(year=d.year - 1, day=28)
 
 
+def comparison_dates(start, end):
+    """The dates SAMEPERIODLASTYEAR compares with: one year earlier, and a period that ends on the last day
+    of a month compares with the whole of that month (so 1-28 Feb 2025 compares with 1-29 Feb 2024)."""
+    next_day = end + dt.timedelta(days=1)
+    if next_day.day == 1:
+        return year_earlier(start), year_earlier(next_day) - dt.timedelta(days=1)
+    return year_earlier(start), year_earlier(end)
+
+
 class Engine:
     def __init__(self, user, backend=None):
         if user not in USERS:  # fail closed
@@ -188,7 +197,7 @@ class Engine:
             raise Refused("Date range exceeds the limit of {} days.".format(LIMITS["max_days"]), "limit")
         if start < first or end > last:
             raise Refused("Data covers {} to {} only.".format(first, last), "no_data")
-        return start, end, as_of
+        return start, end, as_of, first
 
     def query_metric(self, metric, period, group_by=None, filters=None, compare_to=None,
                      start_date=None, end_date=None):
@@ -215,7 +224,12 @@ class Engine:
         if compare_to and not m.get("compare"):
             raise Refused("There is no governed prior-year comparison for {}.".format(metric))
 
-        start, end, as_of = self._period(period, start_date, end_date)
+        start, end, as_of, first = self._period(period, start_date, end_date)
+        prior_start, prior_end = comparison_dates(start, end)
+        if (compare_to or m.get("prior_year")) and prior_start < first:
+            # a growth rate against a partly missing prior year would be wrong, not just incomplete
+            raise Refused("A prior-year comparison for {} to {} needs data from {} to {}, but data starts on {}."
+                          .format(start, end, prior_start, prior_end, first), "no_data")
         if m.get("budget"):
             if start.day != 1 or (end + dt.timedelta(days=1)).day != 1:
                 raise Refused("Budget metrics need whole months. {} to {} is a partial month.".format(start, end))
@@ -273,7 +287,7 @@ class Engine:
             "rows": rows[:LIMITS["max_rows"]],
         }
         if compare_to:
-            result["comparison_period"] = {"start": str(year_earlier(start)), "end": str(year_earlier(end)),
+            result["comparison_period"] = {"start": str(prior_start), "end": str(prior_end),
                                            "basis": "same calendar dates one year earlier"}
         if self.role:
             # A restricted user's numbers are their part of each group, never the group's full total.

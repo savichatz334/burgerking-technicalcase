@@ -6,7 +6,8 @@
 | `Burgerking_casestudy.pbip` | Power BI project: semantic model (TMDL) with measures, region and country roles, and test queries, and a one-page check report |
 | `mcp_server/` | MCP server exposing the model to Claude |
 | `claude_plugin/`, `.claude-plugin/` | Claude Code plugin: the sales server as one connector with a picker for which user to connect as |
-| `tests/test_server.py` | End-to-end checks of the server |
+| `tests/test_server.py` | End-to-end checks of the server: access, refusals, limits, the MCP protocol |
+| `tests/test_metrics.py` | Every metric, period and split checked against an independent calculation from the CSV files |
 | `docs/` | Model document, design write-up, architecture diagram (SVG, PNG, PDF) |
 | `requirements.txt` | Python packages |
 
@@ -23,6 +24,7 @@ Needs Windows, 64-bit Python (tested with 3.8), and Power BI Desktop with `Burge
 Test:
 
     py -3.8-64 tests/test_server.py
+    py -3.8-64 tests/test_metrics.py
 
 Connect from Claude Desktop (**Settings > Developer > Edit Config**), then restart it. Replace `python` with the full path of the Python that has pythonnet (`py -3.8-64 -c "import sys; print(sys.executable)"` prints it):
 
