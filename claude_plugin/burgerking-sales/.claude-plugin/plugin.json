@@ -1,12 +1,12 @@
 {
   "name": "burgerking-sales",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Governed sales metrics from the local Power BI semantic model. Pick which user to connect as; that user's row-level security role is applied by the model.",
   "userConfig": {
     "sales_user": {
       "type": "string",
       "title": "Connect as",
-      "description": "Whose access to use. admin sees everything; a region manager sees one region; a country manager sees all regions in one country.",
+      "description": "Whose access to use; there is no default, so the plugin does not connect until you choose. admin sees everything; a region manager sees one region; a country manager sees one country. Do not also enable a sales-* entry from Claude Desktop in the same session.",
       "options": [
         "admin",
         "denmark_country_manager",
@@ -26,7 +26,7 @@
         "trondheim_manager",
         "uppsala_manager"
       ],
-      "default": "admin"
+      "required": true
     },
     "server_script": {
       "type": "string",

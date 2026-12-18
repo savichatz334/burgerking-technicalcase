@@ -52,7 +52,9 @@ The repository is also a Claude Code plugin marketplace. The `burgerking-sales` 
     claude plugin marketplace add C:\path\to\BurgerKing
     claude plugin install burgerking-sales@burgerking-case
 
-Then in Claude Code run `/plugin configure burgerking-sales@burgerking-case` and set **Connect as**, **Path to server.py** and **Python** (the 64-bit Python with pythonnet). To switch region, change **Connect as** and restart the session. The plugin files are in `claude_plugin/burgerking-sales` and `.claude-plugin/marketplace.json`.
+Then in Claude Code run `/plugin configure burgerking-sales@burgerking-case` and set **Connect as**, **Path to server.py** and **Python** (the 64-bit Python with pythonnet). **Connect as** has no default, so the plugin does not connect until a user is chosen; admin is never picked by accident. To switch user, change **Connect as** and start a new session.
+
+**One identity per session.** Claude Code also shows the `sales-*` entries from Claude Desktop's config. Use either the plugin or one of those entries, never both: with two connections, Claude can answer from the one with wider access. The server cannot see other connections, so this is enforced by whoever configures Claude, not by the server. The plugin files are in `claude_plugin/burgerking-sales` and `.claude-plugin/marketplace.json`.
 
 ## Demo questions
 
