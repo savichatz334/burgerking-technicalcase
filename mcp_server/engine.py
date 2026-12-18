@@ -275,6 +275,15 @@ class Engine:
         if compare_to:
             result["comparison_period"] = {"start": str(year_earlier(start)), "end": str(year_earlier(end)),
                                            "basis": "same calendar dates one year earlier"}
+        if self.role:
+            # A restricted user's numbers are their part of each group, never the group's full total.
+            result["coverage"] = ("Values include only data within your access ({}). A group such as a country, "
+                                  "channel or month shows your part of it, not its full total.".format(self.scope))
+            level = self.role.split("_")[0].lower()          # Region_Oslo -> region, Country_Norway -> country
+            broader = {"region": ["country"]}.get(level, [])
+            for dim in [g for g in group_by if g in broader]:
+                for row in result["rows"]:
+                    row["covers"] = "{}, not all of {}".format(self.scope, row.get(dim))
         if total_rows > LIMITS["max_rows"]:
             result["truncated"] = "Showing {} of {} rows.".format(LIMITS["max_rows"], total_rows)
         return result

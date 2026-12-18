@@ -58,6 +58,43 @@ model_text = {row["n"]: row["d"] for row in backend.run(
 mismatch = [k for k, m in CATALOG["metrics"].items() if model_text.get(m["measure"]) != m["definition"]]
 check("catalog definitions equal the model's descriptions", not mismatch, ", ".join(mismatch))
 
+# a region manager grouping by country gets their region's part of it, clearly marked, never the country total
+sthlm = Engine("stockholm_manager", backend)
+r = q(sthlm, metric="net_sales", period="ytd", group_by=["country"])
+sweden_all = q(admin, metric="net_sales", period="ytd", filters={"country": ["Sweden"]})
+sthlm_total = value(q(sthlm, metric="net_sales", period="ytd"))
+row = r["rows"][0] if r.get("rows") else {}
+check("region manager by country: only their region's value",
+      len(r["rows"]) == 1 and abs(row["value"] - sthlm_total) < 0.01 and row["value"] < value(sweden_all) - 0.01,
+      "{:,.2f} of Sweden's {:,.2f}".format(row.get("value", 0), value(sweden_all)))
+check("region manager by country: row marked partial",
+      row.get("covers") == "Stockholm region only, not all of Sweden" and "coverage" in r, row.get("covers", ""))
+r = q(Engine("norway_country_manager", backend), metric="net_sales", period="ytd", group_by=["country"])
+check("country manager by country: full country, not marked partial", "covers" not in r["rows"][0])
+# store, channel and month: each row is exactly admin's figure for Stockholm only, never the company-wide one
+for dim in ("store", "channel", "month"):
+    mine = q(sthlm, metric="net_sales", period="ytd", group_by=[dim])
+    scoped = q(admin, metric="net_sales", period="ytd", group_by=[dim], filters={"region": ["Stockholm"]})
+    key = CATALOG["dimensions"][dim]["column"]   # rows use the model's column name, e.g. "name", "month_start"
+    got = {x[key]: x["value"] for x in mine["rows"]}
+    company_filter = {"store": sorted(got)} if dim == "store" else {}   # 199 stores would hit the 100-row cap
+    company = {x[key]: x["value"] for x in
+               q(admin, metric="net_sales", period="ytd", group_by=[dim], filters=company_filter)["rows"]}
+    want = {x[key]: x["value"] for x in scoped["rows"]}
+    check("region manager by {}: same rows as admin filtered to Stockholm".format(dim),
+          sorted(got) == sorted(want) and all(abs(got[k] - want[k]) < 0.01 for k in want),
+          "{} rows".format(len(got)))
+    if dim == "store":   # a store sits wholly in one region, so its row is the full store total
+        check("region manager by store: only Stockholm stores, each a full store total",
+              len(got) == 12 and all(abs(got[k] - company[k]) < 0.01 for k in got)
+              and abs(sum(got.values()) - sthlm_total) < 0.01)
+    else:                # a channel or month spans all regions, so the row is Stockholm's part of it
+        check("region manager by {}: every row below the company-wide figure".format(dim),
+              all(got[k] < company[k] - 0.01 for k in got) and abs(sum(got.values()) - sthlm_total) < 0.01)
+    check("region manager by {}: coverage note, no country label".format(dim),
+          "coverage" in mine and not any("covers" in x for x in mine["rows"]))
+check("admin answers carry no coverage note", "coverage" not in q(admin, metric="net_sales", period="ytd"))
+
 # every region has a manager, and each manager sees exactly their own region, with the admin's figure
 admin_by_region = {x["region"]: x["value"] for x in by_region["rows"]}
 managers = {u["role"][len("Region_"):]: name for name, u in USERS.items() if (u["role"] or "").startswith("Region_")}

@@ -115,7 +115,7 @@ Country managers see every region in their country:
 | Country_Norway | `[country] = "Norway"` | `norway_country_manager` |
 | Country_Sweden | `[country] = "Sweden"` | `sweden_country_manager` |
 
-The filter flows from `dim_store` to both sales and budget. There is no admin role: an unrestricted user is one the calling service runs without a role (for example a workspace admin); its MCP user is `admin`. Every region and every country has one role and one manager user. The MCP server applies exactly one role per user; in Power BI itself a person in two roles would see the union of both.
+The filter flows from `dim_store` to both sales and budget. There is no admin role: an unrestricted user is one the calling service runs without a role (for example a workspace admin); its MCP user is `admin`. Every region and every country has one role and one manager user. A restricted user's numbers are always their part of a group, never the group's full total. The MCP server says so in a `coverage` note, and when a region manager groups by country it marks the row too: the Stockholm manager's "Sweden" row reads `"covers": "Stockholm region only, not all of Sweden"`. The MCP server applies exactly one role per user; in Power BI itself a person in two roles would see the union of both.
 
 ## 9. Tests
 
